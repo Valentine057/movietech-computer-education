@@ -1,0 +1,7 @@
+const menu=document.querySelector('.menu'),nav=document.querySelector('#navlinks');
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');nav.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}});
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('service').value=a.dataset.service}));
+document.getElementById('enquiry').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.target);const msg='Hello MovieTech Computer Education,\n\nMy name is '+data.get('name')+'.\nService: '+data.get('service')+'\n\n'+data.get('message');const url='https://wa.me/2347060829220?text='+encodeURIComponent(msg);window.location.href=url;document.querySelector('#form-note').textContent='Opening WhatsApp. Please review and send your enquiry there.'});
+document.getElementById('year').textContent=new Date().getFullYear();
